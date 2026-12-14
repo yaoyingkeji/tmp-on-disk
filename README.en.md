@@ -2,6 +2,8 @@
 
 [中文](README.md) | **English**
 
+Current version: **v1.0.0** — see [CHANGELOG.md](CHANGELOG.md) for the change history.
+
 Turn `/tmp` from a RAM disk (tmpfs) into a directory on local disk. One command to set up,
 one command to roll back, effective after reboot.
 
@@ -62,6 +64,7 @@ sudo tmp-on-disk status
 | `setup --options 'bind,nosuid,nodev,noatime'` | Use custom mount options |
 | `revert` | Restore the previous configuration (`--force` removes a unit not created by this tool) |
 | `install` | Copy the script to `/usr/local/bin/tmp-on-disk` |
+| `-V, --version` | Print the version |
 
 ## How it works
 
@@ -156,6 +159,10 @@ sudo rm -f /usr/local/bin/tmp-on-disk
 - `util-linux` (`findmnt`, `mount`, `unshare`).
 
 Verified on deepin 25.3; other distributions must be tested by the user.
+
+## Changelog
+
+[CHANGELOG.md](CHANGELOG.md)
 
 ## License
 

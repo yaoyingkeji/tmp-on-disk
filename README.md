@@ -2,6 +2,8 @@
 
 **中文** | [English](README.en.md)
 
+当前版本：**v1.0.0**（更新记录见 [CHANGELOG.md](CHANGELOG.md)）
+
 把 `/tmp` 从内存盘（tmpfs）改为本地磁盘目录：一条命令配置，一条命令撤销，重启后生效。
 
 > 适合编译、打包、容器镜像解压等容易把 `/tmp` 撑爆的场景。
@@ -58,6 +60,7 @@ sudo tmp-on-disk status
 | `setup --options 'bind,nosuid,nodev,noatime'` | 自定义挂载参数 |
 | `revert` | 恢复原配置（`--force` 用于删除非本工具生成的 unit） |
 | `install` | 复制自身到 `/usr/local/bin/tmp-on-disk` |
+| `-V, --version` | 显示版本号 |
 
 ## 工作原理
 
@@ -145,6 +148,10 @@ sudo rm -f /usr/local/bin/tmp-on-disk
 - `util-linux`（`findmnt`、`mount`、`unshare`）。
 
 已在 deepin 25.3 测试通过；其它发行版请自行测试。
+
+## 更新记录
+
+[CHANGELOG.md](CHANGELOG.md)
 
 ## 许可证
 
