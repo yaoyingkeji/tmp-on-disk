@@ -66,6 +66,27 @@ sudo tmp-on-disk status
 | `install` | Copy the script to `/usr/local/bin/tmp-on-disk` |
 | `-V, --version` | Print the version |
 
+## Usage
+
+```bash
+sudo ./tmp-on-disk.sh status              # show current state and existing configuration
+sudo ./tmp-on-disk.sh setup               # pick a disk and configure (effective on next boot)
+sudo ./tmp-on-disk.sh setup --dry-run     # preview only, no changes written
+sudo ./tmp-on-disk.sh setup --source /persistent   # specify backing partition/directory manually
+sudo ./tmp-on-disk.sh revert              # roll back configuration (restores tmpfs on next boot)
+sudo ./tmp-on-disk.sh revert --dry-run    # preview only, no changes written
+sudo ./tmp-on-disk.sh install             # copy to /usr/local/bin/tmp-on-disk
+sudo ./tmp-on-disk.sh -V, --version       # print version
+```
+
+## Notes
+
+- Only the **boot-time** mount is changed; no live hot-switch is performed. Running X11/AppImage
+  sessions hold sockets and FUSE mounts under `/tmp`, which a hot migration would break.
+- On systemd systems, writes `/etc/systemd/system/tmp.mount` (overriding the distribution's
+  tmpfs unit); without systemd, falls back to a marked bind entry in `/etc/fstab`.
+- All changes can be reverted with `revert`; data in the backing directory is never deleted.
+
 ## How it works
 
 On systemd systems the tool writes `/etc/systemd/system/tmp.mount`, overriding the tmpfs unit

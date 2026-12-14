@@ -62,6 +62,27 @@ sudo tmp-on-disk status
 | `install` | 复制自身到 `/usr/local/bin/tmp-on-disk` |
 | `-V, --version` | 显示版本号 |
 
+## 用法
+
+```bash
+sudo ./tmp-on-disk.sh status              # 查看当前状态与已有配置
+sudo ./tmp-on-disk.sh setup               # 自动选盘并配置（下次开机生效）
+sudo ./tmp-on-disk.sh setup --dry-run     # 只显示将要做什么，不落盘
+sudo ./tmp-on-disk.sh setup --source /persistent   # 手动指定承载分区/目录
+sudo ./tmp-on-disk.sh revert              # 撤销配置（下次开机恢复 tmpfs）
+sudo ./tmp-on-disk.sh revert --dry-run    # 只显示将要做什么，不落盘
+sudo ./tmp-on-disk.sh install             # 复制自身到 /usr/local/bin/tmp-on-disk
+sudo ./tmp-on-disk.sh -V, --version       # 显示版本号
+```
+
+## 说明
+
+- 只改“开机时”的挂载方式，不在运行时热切换（运行中的 X11/AppImage 等
+  会持有 `/tmp` 下的 socket 和 FUSE 挂载，热切换容易把它们搞坏）。
+- 有 systemd 时写入 `/etc/systemd/system/tmp.mount`（覆盖系统自带的 tmpfs 版本）；
+  没有 systemd 时退化为在 `/etc/fstab` 里加一段带标记的 bind 挂载。
+- 所有改动可用 revert 撤销；承载目录里的数据不会被删除。
+
 ## 工作原理
 
 systemd 系统会写入 `/etc/systemd/system/tmp.mount`，覆盖发行版自带的 tmpfs 版本：
