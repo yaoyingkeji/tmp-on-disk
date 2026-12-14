@@ -6,6 +6,9 @@ Turn `/tmp` from a RAM disk (tmpfs) into a directory on local disk. One command 
 one command to roll back, effective after reboot.
 
 > Useful when builds, packaging or container image extraction keep filling up `/tmp`.
+>
+> **Tested on**: deepin 25.3. Other Linux distributions have not been verified — please test
+> on your own system (running `setup --dry-run` on a test machine or VM first is recommended).
 
 ## Features
 
@@ -151,6 +154,8 @@ sudo rm -f /usr/local/bin/tmp-on-disk
 - Linux with bash 4+;
 - A systemd system (recommended), or any system that supports bind mounts via `/etc/fstab`;
 - `util-linux` (`findmnt`, `mount`, `unshare`).
+
+Verified on deepin 25.3; other distributions must be tested by the user.
 
 ## License
 

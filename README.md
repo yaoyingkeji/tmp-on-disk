@@ -5,6 +5,8 @@
 把 `/tmp` 从内存盘（tmpfs）改为本地磁盘目录：一条命令配置，一条命令撤销，重启后生效。
 
 > 适合编译、打包、容器镜像解压等容易把 `/tmp` 撑爆的场景。
+>
+> **测试情况**：已在 deepin 25.3 上测试通过；其它 Linux 发行版未做验证，请自行测试（建议先在测试机或虚拟机中运行 `setup --dry-run` 与重启验证）。
 
 ## 特性
 
@@ -141,6 +143,8 @@ sudo rm -f /usr/local/bin/tmp-on-disk
 - Linux，bash 4+；
 - systemd 系统（推荐）或支持 `/etc/fstab` bind 挂载的系统；
 - `util-linux`（`findmnt`、`mount`、`unshare`）。
+
+已在 deepin 25.3 测试通过；其它发行版请自行测试。
 
 ## 许可证
 
